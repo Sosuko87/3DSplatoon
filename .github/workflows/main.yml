@@ -1,0 +1,32 @@
+name: Run Secret Python Script
+
+# 実行するタイミング
+on:
+  repository_dispatch:
+    types: [my-cron-event] 
+  workflow_dispatch: # GitHubの画面から手動で実行できるようにする
+
+jobs:
+  run-script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          
+      - name: Install dependencies
+        run: |
+          pip install scratchattach
+
+      - name: Create and run secret script
+        env:
+
+          SECRET_PY: ${{ secrets.SECRET_PY_CODE }}
+        run: |
+          printf "%s" "$SECRET_PY" > main.py
+          python main.py
