@@ -26,7 +26,7 @@ jobs:
       - name: Create and run secret script
         env:
 
-          SECRET_PY: ${{ secrets.SECRET_PY_CODE }}
+          SECRET_PY: ${{ secrets.CODE }}
         run: |
           printf "%s" "$SECRET_PY" > main.py
           python main.py
